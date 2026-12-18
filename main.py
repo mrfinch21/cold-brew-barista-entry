@@ -10,6 +10,10 @@ LINE = (
 
 
 def main() -> None:
+    # Gate self-check: one line, 1-180 chars incl. newline, all parts present.
+    assert "\n" not in LINE and 1 <= len(LINE) + 1 <= 180 and LINE.strip()
+    for part in ("100g", "800g", "coarse", "16h", "1:2", "Secret:"):
+        assert part in LINE, part
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE + "\n", encoding="utf-8")
